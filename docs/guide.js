@@ -28,3 +28,23 @@ links.forEach((link) =>
   }),
 );
 window.addEventListener("popstate", showSection);
+
+for (const album of document.querySelectorAll(".album")) {
+  const gallery = album.querySelector(".gallery");
+  const count = gallery.children.length;
+  const output = album.querySelector("output");
+  const position = () => Math.round(gallery.scrollLeft / gallery.clientWidth);
+  function step(direction) {
+    const target = (position() + direction + count) % count;
+    gallery.scrollTo({ left: target * gallery.clientWidth });
+  }
+  album.querySelector(".controls").hidden = false;
+  album.querySelector(".prev").addEventListener("click", () => step(-1));
+  album.querySelector(".next").addEventListener("click", () => step(1));
+  gallery.addEventListener("scroll", () => {
+    if (!gallery.clientWidth) return;
+    const index = Math.min(count - 1, Math.max(0, position()));
+    const value = index + 1 + " / " + count;
+    if (output.value !== value) output.value = value;
+  });
+}
