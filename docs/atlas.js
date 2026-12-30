@@ -203,10 +203,26 @@ for (const name of ["ferry", "sky", "sea"]) {
   layer.className = name;
   scene.append(layer);
 }
+let frame = 0;
 function parallax() {
-  if (reduced.matches || scene.classList.contains("paused")) return;
-  const offset = Math.min(scrollY, scene.offsetHeight);
-  scene.style.setProperty("--depth", offset * .014 + "px");
+  frame = 0;
+  if (reduced.matches || scene.classList.contains("paused")) {
+    for (const key of ["--drift", "--depth", "--zoom"]) scene.style.removeProperty(key);
+    return;
+  }
+  const { top, height } = scene.getBoundingClientRect();
+  if (!height || top + height <= 0) return;
+  // Пока верх панорамы виден, сдвиг ограничен запасом по краям кадра.
+  const progress = Math.max(0, Math.min(1, scrollY / (scrollY + top + height)));
+  const drift = Math.min(height, Math.max(0, -top)) * 0.24;
+  scene.style.setProperty("--drift", drift + "px");
+  scene.style.setProperty("--depth", progress * height * 0.022 + "px");
+  scene.style.setProperty("--zoom", 1 + progress * 0.095);
 }
-window.addEventListener("scroll", parallax, { passive: true });
+function scheduleParallax() {
+  if (!frame && !reduced.matches && !scene.classList.contains("paused")) frame = requestAnimationFrame(parallax);
+}
+window.addEventListener("scroll", scheduleParallax, { passive: true });
+window.addEventListener("resize", scheduleParallax);
+reduced.addEventListener("change", parallax);
 parallax();

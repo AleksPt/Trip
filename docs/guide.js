@@ -2,7 +2,6 @@ const nav = document.querySelector("nav");
 const links = [...nav.querySelectorAll("a")];
 const panels = links.map((link) => document.querySelector(link.hash));
 
-const jump = nav.querySelector("select");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let chapters = [];
 let activePanel;
@@ -14,12 +13,13 @@ function reveal(element) {
 }
 
 function updateChapter() {
-  if (!chapters.length) return;
+  if (!chapters.length || !matchMedia("(min-width: 860px)").matches) return;
   const edge = 40;
   const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     && (scrollY > 0 || location.hash === chapters.at(-1).link.hash);
   const current = last ? chapters.at(-1) :
     chapters.findLast(({ heading }) => heading.getBoundingClientRect().top <= edge) || chapters[0];
+  if (current.link.hasAttribute("aria-current")) return;
   for (const chapter of chapters) {
     if (chapter === current) chapter.link.setAttribute("aria-current", "location");
     else chapter.link.removeAttribute("aria-current");
@@ -39,19 +39,12 @@ function showSection() {
   chapters = [...selected.querySelectorAll("aside a")].map(link => ({
     link, heading: document.getElementById(link.hash.slice(1)),
   }));
-  jump.replaceChildren(new Option("Оглавление", ""),
-    ...chapters.map(({ link }) => new Option(link.textContent, link.hash)));
-  jump.closest("label").hidden = !chapters.length;
   if (activePanel) reveal(selected.querySelector(".chapters"));
   activePanel = selected;
   updateChapter();
 }
 
 showSection();
-jump.addEventListener("change", () => {
-  if (jump.value) location.hash = jump.value;
-  jump.selectedIndex = 0;
-});
 window.addEventListener("scroll", updateChapter, { passive: true });
 window.addEventListener("resize", updateChapter);
 window.addEventListener("popstate", showSection);

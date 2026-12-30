@@ -22,6 +22,18 @@
     <script defer src="atlas.js"></script>
   </head>
   <body>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+      <defs>
+        <g id="sun" fill="#ed722e" stroke="none"><circle cx="105" cy="38" r="26"/></g>
+        <path id="birds" fill="none" d="M14 25q7-2 11 4 3-6 10-5m-4-10q5-1 8 3 2-4 7-4"/>
+        <path id="water" stroke="#157476" fill="none" d="M7 83q8-4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0M29 90h24m8 0h46m8 0h15"/>
+        <g id="minaret"><path d="M0 80 2 28 5 10 8 28 10 80Z" fill="#f3d09d"/><path d="M0 42h10M0 50h10M2 28h6M5 10V6"/></g>
+        <g id="house">
+          <path d="M0 80V29L18 17 36 29V80Z"/><path d="M-2 29h40L18 16Z" fill="#a94523"/>
+          <path d="M4 35h28v18H4Z" fill="#ffebbc"/><path d="M11 35v18m7-18v18m7-18v18M6 80V63h9v17m7-18h8v8h-8z" fill="#224557"/>
+        </g>
+      </defs>
+    </svg>
     <header>
       <h1>Стамбул</h1>
       <p>Что посмотреть и попробовать</p>
@@ -48,10 +60,6 @@
           <a href="#food"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-3 1-5 5-5 11h5"/></svg>Еда</a>
           <a href="#atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg>Карта</a>
         </div>
-        <label class="jump" title="Оглавление" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <select aria-label="Перейти к главе"></select>
-        </label>
       </nav>
       <section aria-label="Прогулки" id="walks">
         <aside>
@@ -84,7 +92,13 @@
             >
           </div>
         </details>
-        <h2 id="sultanahmet" tabindex="-1"><span>Султанахмет<small lang="tr">Sultanahmet</small></span></h2>
+        <h2 id="sultanahmet" tabindex="-1"><span>Султанахмет<small lang="tr">Sultanahmet</small></span>
+          <svg class="district" aria-hidden="true" viewBox="0 0 160 100" width="160" height="100">
+            <use href="#sun"/><use href="#minaret" x="30"/><use href="#minaret" x="122"/>
+            <path d="M42 79V54H119V79M80 24v-8"/><path fill="#619a99" d="M49 54Q50 34 80 24Q110 35 112 54ZM15 70Q29 43 48 70ZM111 70Q128 44 146 70Z"/>
+            <path d="M15 80V70h130v10M53 62h3m8 0h3m8 0h3m8 0h3m8 0h3M73 80q7-18 15 0M8 80h145"/><use href="#water"/>
+          </svg>
+        </h2>
         <details class="spot" id="ayasofya">
           <summary>
             <img
@@ -556,7 +570,14 @@
             >
           </div>
         </details>
-                <h2 id="galata" tabindex="-1"><span>Золотой Рог и Галата<small lang="tr">Haliç ve Galata</small></span></h2>
+        <h2 id="galata" tabindex="-1"><span>Золотой Рог и Галата<small lang="tr">Haliç ve Galata</small></span>
+          <svg class="district" aria-hidden="true" viewBox="0 0 160 100" width="160" height="100">
+            <use href="#sun"/><use href="#birds"/>
+            <path d="M56 80V48L51 39V32H99V39L94 48V80Z" fill="#eec18c"/>
+            <path fill="#367379" d="M48 32 75 4 102 32Z"/><path d="M75 5V1M51 40h48M56 48h38M60 33v6m10-6v6m10-6v6m10-6v6M65 61v-5m10 5v-5m10 5v-5"/>
+            <path fill="#dc784c" d="M8 80V68l12-8 12 8v-9l10-6 17 11v16m31 0V70l14-10 12 8V54l16-10 15 10v26Z"/><use href="#water"/>
+          </svg>
+        </h2>
         <details class="spot" id="suleymaniye">
           <summary>
             <img
@@ -1018,7 +1039,15 @@
             </p>
           </div>
         </details>
-                <h2 id="kadikoy" tabindex="-1"><span>На пароме в Кадыкёй<small lang="tr">Karaköy – Kadıköy</small></span></h2>
+        <h2 id="kadikoy" tabindex="-1"><span>На пароме в Кадыкёй<small lang="tr">Karaköy – Kadıköy</small></span>
+          <svg class="district" aria-hidden="true" viewBox="0 0 160 100" width="160" height="100">
+            <use href="#sun"/><use href="#birds"/>
+            <path d="M51 61V31L46 19m4 10h12m37 24V21L94 9M91 22h15"/>
+            <path fill="#e09c39" d="M65 47l3-24h13l4 24Z"/><path fill="#153d48" d="M68 23h13v6H67Z"/>
+            <path d="M25 67V47h61V36h22v11h16v19Z"/><path stroke-width="6" stroke-dasharray="2 7" d="M32 55h86M91 42h14"/>
+            <path fill="#fff5da" d="M9 65h104l39-7-19 22H25Z"/><path fill="#163d4b" d="M22 76h114l-5 5H26Z"/><use href="#water"/>
+          </svg>
+        </h2>
         <details class="spot" id="karakoy">
           <summary>
             <img
@@ -1364,7 +1393,15 @@
             </p>
           </div>
         </details>
-                <h2 id="balat-walk" tabindex="-1"><span>Фенер и Балат<small lang="tr">Fener ve Balat</small></span></h2>
+        <h2 id="balat-walk" tabindex="-1"><span>Фенер и Балат<small lang="tr">Fener ve Balat</small></span>
+          <svg class="district" aria-hidden="true" viewBox="0 0 160 100" width="160" height="100">
+            <use href="#sun"/><use href="#birds"/>
+            <use href="#house" transform="translate(10 17) scale(.8)" fill="#71aaa5"/>
+            <use href="#house" x="40" fill="#e28c58"/>
+            <use href="#house" transform="translate(77 -10) scale(1 1.13)" fill="#eab84d"/>
+            <use href="#house" transform="translate(114 10) scale(.9)" fill="#68a1a0"/><use href="#water"/>
+          </svg>
+        </h2>
         <details class="spot" id="fener">
           <summary>
             <img
@@ -1593,7 +1630,14 @@
             </p>
           </div>
         </details>
-                <h2 id="galataport" tabindex="-1"><span>У Галатапорта<small lang="tr">Galataport</small></span></h2>
+        <h2 id="galataport" tabindex="-1"><span>У Галатапорта<small lang="tr">Galataport</small></span>
+          <svg class="district" aria-hidden="true" viewBox="0 0 160 100" width="160" height="100">
+            <use href="#sun"/><use href="#birds"/>
+            <path d="M11 79h137M21 79V44h114v35" fill="#558988"/>
+            <path d="M32 60v19m17-19v19m17-19v19m17-19v19m17-19v19m17-19v19"/>
+            <path d="M9 36 113 27 149 39V61L41 66 9 57Z"/><path d="M41 66V44L9 36M41 44l108-5M55 44v20M67 43v21m13-21v20m13-20v20m13-21v20m13-21v20m13-21v20" stroke="#497779"/><use href="#water"/>
+          </svg>
+        </h2>
         <details class="spot" id="modern">
           <summary>
             <img

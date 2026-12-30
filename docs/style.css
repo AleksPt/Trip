@@ -69,7 +69,7 @@ nav {
   display: flex;
   gap: .55rem;
 }
-.tabs, .jump {
+.tabs {
   border-radius: 3rem;
   background: linear-gradient(160deg, #fffef9eb, #fffbf3bb);
   box-shadow: inset 0 0 0 1px #fff, 0 2px 6px #112f4017, 0 6px 24px #112f4026;
@@ -96,7 +96,7 @@ nav {
 .tabs:has(a:nth-child(2)[aria-current])::before { transform: translateX(100%); }
 .tabs:has(a:last-child[aria-current])::before { transform: translateX(200%); }
 .tabs:active::before { scale: 1.05 .94; }
-nav a, .jump {
+nav a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,16 +118,7 @@ nav svg {
   stroke: currentColor;
   stroke-width: 1.8;
 }
-.jump { flex: 0 0 56px; }
-.jump select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  font-size: 16px;
-  cursor: pointer;
-}
-.jump:focus-within, :focus-visible {
+:focus-visible {
   outline: 2px solid #006661;
   outline-offset: 3px;
 }
@@ -375,7 +366,6 @@ summary::after {
   color: #53616a;
 }
 @media (min-width: 860px) {
-  .jump { display: none; }
   section {
     display: grid;
     grid-template-columns: 28% minmax(0, 1fr);
@@ -573,21 +563,23 @@ body { background-image: url(paper.svg); }
   inset: 0;
   mask-image: none;
   transform: scale(1.055);
-}
-.scene img:first-child {
-  transform: translateY(var(--depth, 0px)) scale(1.055);
+  translate: 0 var(--drift, 0px);
+  scale: var(--zoom, 1);
 }
 .scene .ferry {
   clip-path: polygon(16% 53%, 39% 53%, 41% 41%, 46% 41%, 48% 26%, 51% 26%, 54% 46%, 60% 46%, 60% 39%, 63% 39%, 66% 56%, 74% 56%, 79% 59%, 79% 85%, 16% 85%);
-  animation: crossing 17s ease-in-out infinite alternate;
+  translate: 0 calc(var(--drift, 0px) - var(--depth, 0px));
+  animation: crossing 7s ease-in-out infinite alternate;
 }
 .scene .sky {
   clip-path: ellipse(7% 10% at 42% 17%);
-  animation: breeze 6s ease-in-out infinite alternate;
+  translate: 0 calc(var(--drift, 0px) + var(--depth, 0px));
+  animation: breeze 3s ease-in-out infinite alternate;
 }
 .scene .sea {
   mask-image: linear-gradient(transparent 83%, black 90%);
-  animation: tide 5s ease-in-out infinite alternate;
+  translate: 0 calc(var(--drift, 0px) - 2 * var(--depth, 0px));
+  animation: tide 2.4s ease-in-out infinite alternate;
 }
 .scene::after {
   content: "";
@@ -595,7 +587,7 @@ body { background-image: url(paper.svg); }
   inset: 84% 0 0;
   background: repeating-linear-gradient(175deg, transparent 0 9px, #fff4bdab 10px, transparent 12px);
   mask-image: radial-gradient(ellipse 25% 60% at 65% 45%, black, transparent);
-  animation: sparkle 2.8s ease-in-out alternate infinite;
+  animation: sparkle 1.5s ease-in-out alternate infinite;
 }
 .scene button {
   position: absolute;
@@ -638,17 +630,13 @@ body { background-image: url(paper.svg); }
   letter-spacing: .02em;
   color: #806047;
 }
-#walks h2::after {
-  content: "";
-  flex: none;
+.district {
   width: clamp(5.1rem, 24vw, 10rem);
-  aspect-ratio: 1.6;
-  background: url(districts.svg) center var(--district, 0%) / 100% 500% no-repeat;
+  height: auto;
+  stroke: #163d4b;
+  stroke-width: 1.8;
+  fill: #ffebbc;
 }
-#galata { --district: 25%; }
-#kadikoy { --district: 50%; }
-#balat-walk { --district: 75%; }
-#galataport { --district: 100%; }
 .chapters details:has(+ h2) { border: 0; }
 .chapters details:has(+ h2)::after {
   content: "";
@@ -686,7 +674,7 @@ summary::after {
   .spot summary { font-size: clamp(1rem, 4.5vw, 1.3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene img:first-child { animation: none; transform: none; }
+  .scene img:first-child { animation: none; transform: none; translate: none; scale: none; }
   .scene img:not(:first-child), .scene::after, .scene button { display: none; }
   .tabs:active::before { scale: none; }
   nav a:active { transform: none; }
