@@ -296,6 +296,7 @@ figure img {
   border-radius: 0.35rem;
   object-fit: cover;
 }
+#mercimek img { object-position: center 78%; }
 figure img[src="photos/tower-1.webp"] {
   object-position: center top;
 }
