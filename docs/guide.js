@@ -223,3 +223,11 @@ if (mapDialog && typeof mapDialog.close === "function") {
     else if (event.target.closest(".map-picker__app")) mapDialog.close();
   });
 }
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("sw.js", { updateViaCache: "none" })
+      .catch(() => {});
+  });
+}
