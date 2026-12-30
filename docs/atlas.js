@@ -92,23 +92,148 @@ routes.forEach(([label, color, points], group) => {
 atlas.querySelector(".routes").append(...filters);
 filterRoute(-1);
 
-// На мобильном свайп по содержимому меняет раздел. Галереи обрабатывают жест сами.
-function onSwipe(area, action) {
-  let start;
-  area.addEventListener("touchstart", event => {
-    start = event.touches.length === 1 && !event.target.closest(".gallery, select, .routes, .chart")
-      ? event.touches[0] : null;
-  }, { passive: true });
-  area.addEventListener("touchcancel", () => start = null);
-  area.addEventListener("touchend", event => {
-    if (!start || event.touches.length) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) action(dx < 0 ? 1 : -1);
+// Отличаем горизонтальный жест от прокрутки, отслеживаем скорость в конце жеста.
+function onSwipe(area, action, drag, enabled = () => true) {
+  let start, sample, previousSample, horizontal;
+  function cancel() {
+    if (horizontal) drag?.(0, true);
+    horizontal = false;
     start = null;
+  }
+  area.addEventListener("touchstart", event => {
+    cancel();
+    if (!enabled() || event.touches.length !== 1 || event.target.closest(".gallery, .routes, .chart, nav")) return;
+    const { clientX: x, clientY: y } = event.touches[0];
+    start = sample = previousSample = { x, time: event.timeStamp };
+  }, { passive: true });
+  area.addEventListener("touchmove", event => {
+    if (!start) return;
+    const { clientX: x, clientY: y } = event.touches[0];
+    const dx = x - start.x;
+    const dy = y - start.y;
+    if (!horizontal) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.5 || !event.cancelable) return cancel();
+      horizontal = true;
+    }
+    if (event.cancelable) event.preventDefault();
+    if (event.timeStamp - sample.time > 50) {
+      previousSample = sample;
+      sample = { x, time: event.timeStamp };
+    }
+    drag?.(dx);
+  }, { passive: false });
+  area.addEventListener("touchcancel", cancel);
+  area.addEventListener("touchend", event => {
+    if (!horizontal || event.touches.length) return cancel();
+    const x = event.changedTouches[0].clientX;
+    const dx = x - start.x;
+    const recent = event.timeStamp - sample.time < 25 ? previousSample : sample;
+    const speed = (x - recent.x) / Math.max(1, event.timeStamp - recent.time);
+    const forward = Math.sign(dx) * speed;
+    const commit = forward > -.11 && (Math.abs(dx) > area.clientWidth / 4 ||
+      (Math.abs(dx) > 18 && forward > .11));
+    if (commit) action(dx < 0 ? 1 : -1);
+    cancel();
   });
 }
-onSwipe(document.querySelector("main"), step => links[panels.indexOf(activePanel) + step]?.click());
+
+let preview;
+let dragged;
+let distance = 0;
+let carry = 0;
+const slide = x => `translate3d(${x}px,0,0)`;
+const settle = { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" };
+// Соседние разделы завершают движение синхронно.
+const switchTab = { duration: 250, easing: "cubic-bezier(.32,.72,0,1)" };
+
+function pinPreview(panel, top) {
+  panel.inert = true;
+  panel.classList.add("swipe-preview");
+  panel.style.top = top + "px";
+  panel.hidden = false;
+  preview = panel;
+}
+
+let exitMotion;
+function dismissPreview(to, timing) {
+  const panel = preview;
+  exitMotion = panel.animate(
+    [{ transform: panel.style.transform }, { transform: slide(to) }], timing);
+  exitMotion.onfinish = () => {
+    if (preview === panel) clearPreview();
+  };
+}
+
+function clearPreview() {
+  if (!preview) return;
+  if (exitMotion) {
+    exitMotion.onfinish = null;
+    exitMotion.cancel();
+    exitMotion = null;
+  }
+  preview.hidden = preview !== activePanel;
+  preview.classList.remove("swipe-preview");
+  preview.inert = false;
+  preview.style.removeProperty("top");
+  preview.style.removeProperty("transform");
+  preview = null;
+}
+
+function movePanel(dx, reset = false) {
+  if (reset) {
+    if (!dragged) return;
+    dragged.style.removeProperty("transform");
+    if (distance && canMove() && activePanel === dragged) {
+      dragged.animate([{ transform: slide(distance) }, { transform: slide(0) }], settle);
+      if (preview) dismissPreview(-Math.sign(distance) * innerWidth, settle);
+    } else {
+      clearPreview();
+    }
+    dragged = null;
+    distance = 0;
+    return;
+  }
+  if (!canMove()) return;
+  if (!dragged) {
+    clearPreview();
+    dragged = activePanel;
+    // Повторный жест подхватывает незавершившийся переход.
+    const animations = dragged.getAnimations();
+    carry = animations.length ? new DOMMatrix(getComputedStyle(dragged).transform).m41 : 0;
+    animations.forEach(animation => animation.cancel());
+  }
+  dx += carry;
+  const step = dx < 0 ? 1 : -1;
+  const neighbor = panels[panels.indexOf(dragged) + step];
+  if (neighbor !== preview) {
+    clearPreview();
+    if (neighbor) pinPreview(neighbor, Math.max(0, dragged.getBoundingClientRect().top));
+  }
+  distance = preview ? dx : Math.sign(dx) * Math.sqrt(Math.abs(dx)) * 2;
+  dragged.style.transform = slide(distance);
+  if (preview) preview.style.transform = slide(dx + step * innerWidth);
+}
+
+onSwipe(document.querySelector("main"), step => {
+  const link = links[panels.indexOf(activePanel) + step];
+  if (!link || (dragged && Math.sign(distance) === step)) return;
+  const from = distance + step * innerWidth;
+  const outgoing = dragged;
+  const top = outgoing?.getBoundingClientRect().top;
+  clearPreview();
+  activatePanel(link, true);
+  if (!outgoing || !canMove()) return;
+  dragged = null;
+  distance = 0;
+  pinPreview(outgoing, top);
+  dismissPreview(-step * innerWidth, switchTab);
+  activePanel.animate([{ transform: slide(from) }, { transform: slide(0) }], switchTab);
+}, movePanel);
+
+// Не оставляем временную панель поверх страницы при переходе другим способом.
+nav.addEventListener("click", clearPreview, true);
+window.addEventListener("popstate", clearPreview);
 
 const viewer = document.querySelector("#viewer");
 const canvas = viewer.querySelector(".canvas");
@@ -131,7 +256,7 @@ function displayPhoto(index) {
   currentIndex = (index + photos.length) % photos.length;
   const image = photos[currentIndex];
   go(currentIndex);
-  full.src = image.src;
+  full.src = image.currentSrc || image.src;
   full.alt = image.alt;
   const single = photos.length === 1;
   previous.hidden = next.hidden = single;
@@ -145,7 +270,8 @@ full.ondblclick = () => scalePhoto(zoom === 1 ? 2 : 1);
 closeViewer.onclick = () => viewer.close();
 previous.onclick = () => displayPhoto(currentIndex - 1);
 next.onclick = () => displayPhoto(currentIndex + 1);
-onSwipe(canvas, step => { if (zoom === 1 && currentAlbum.photos.length > 1) displayPhoto(currentIndex + step); });
+onSwipe(canvas, step => displayPhoto(currentIndex + step), null,
+  () => zoom === 1 && currentAlbum.photos.length > 1);
 viewer.addEventListener("keydown", event => {
   if (zoom !== 1 || currentAlbum.photos.length === 1) return;
   if (event.key === "ArrowRight") next.click();
@@ -206,24 +332,47 @@ for (const name of ["ferry", "sky", "sea"]) {
   layer.className = name;
   scene.append(layer);
 }
+const layers = [...scene.querySelectorAll("img")];
+const depthFactors = [0, -1, 1, -2];
+let drift = 0;
+let depth = 0;
+let sceneZoom = 1;
 let frame = 0;
 function parallax() {
   frame = 0;
-  if (reduced.matches || scene.classList.contains("paused")) {
-    for (const key of ["--drift", "--depth", "--zoom"]) scene.style.removeProperty(key);
+  if (reduced.matches) {
+    for (const layer of layers) {
+      layer.style.removeProperty("translate");
+      layer.style.removeProperty("scale");
+    }
     return;
   }
+  if (scene.classList.contains("offscreen")) return;
   const { top, height } = scene.getBoundingClientRect();
   if (!height || top + height <= 0) return;
-  // Пока верх панорамы виден, сдвиг ограничен запасом по краям кадра.
-  const progress = Math.max(0, Math.min(1, scrollY / (scrollY + top + height)));
-  const drift = Math.min(height, Math.max(0, -top)) * 0.24;
-  scene.style.setProperty("--drift", drift + "px");
-  scene.style.setProperty("--depth", progress * height * 0.022 + "px");
-  scene.style.setProperty("--zoom", 1 + progress * 0.095);
+  if (!scene.classList.contains("paused")) {
+    const progress = Math.max(0, Math.min(1, scrollY / (scrollY + top + height)));
+    drift = Math.max(0, -top) * .24;
+    depth = progress * height * .022;
+    sceneZoom = 1 + progress * .095;
+  }
+  // При возврате наверх не открываем пустую полосу над замороженным кадром.
+  const offset = Math.min(drift, Math.max(0, -top));
+  layers.forEach((layer, index) => {
+    layer.style.translate = `0 ${offset + depth * depthFactors[index]}px`;
+    layer.style.scale = sceneZoom;
+  });
 }
 function scheduleParallax() {
-  if (!frame && !reduced.matches && !scene.classList.contains("paused")) frame = requestAnimationFrame(parallax);
+  if (!frame && !reduced.matches &&
+      !scene.classList.contains("offscreen")) frame = requestAnimationFrame(parallax);
+}
+if ("IntersectionObserver" in window) {
+  const visibility = new IntersectionObserver(([entry]) => {
+    scene.classList.toggle("offscreen", !entry.isIntersecting);
+    if (entry.isIntersecting) scheduleParallax();
+  });
+  visibility.observe(scene);
 }
 window.addEventListener("scroll", scheduleParallax, { passive: true });
 window.addEventListener("resize", scheduleParallax);

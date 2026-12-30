@@ -6,11 +6,23 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let chapters = [];
 let activePanel;
 
-function reveal(element) {
-  if (reduced.matches || !window.Motion) return;
-  Motion.animate(element, { opacity: [0.45, 1], y: [6, 0] },
-    { duration: 0.22, ease: [0.23, 1, 0.32, 1] });
+const root = document.documentElement;
+const canMove = () => !reduced.matches && !root.classList.contains("keyboard");
+document.addEventListener("keydown", () => root.classList.add("keyboard"), true);
+document.addEventListener("pointerdown", () => root.classList.remove("keyboard"), true);
+
+// Дублируем только рисунок вкладок, не интерактивные элементы.
+const ink = document.createElement("div");
+ink.className = "tab-ink";
+ink.setAttribute("aria-hidden", "true");
+for (const link of links) {
+  link.classList.add("tab-label");
+  const label = document.createElement("span");
+  label.className = "tab-label";
+  label.append(...Array.from(link.childNodes, node => node.cloneNode(true)));
+  ink.append(label);
 }
+nav.querySelector(".tabs").append(ink);
 
 function updateChapter() {
   if (!chapters.length || !matchMedia("(min-width: 860px)").matches) return;
@@ -39,7 +51,6 @@ function showSection() {
   chapters = [...selected.querySelectorAll("aside a")].map(link => ({
     link, heading: document.getElementById(link.hash.slice(1)),
   }));
-  if (activePanel) reveal(selected.querySelector(".chapters"));
   activePanel = selected;
   updateChapter();
 }
@@ -50,20 +61,29 @@ window.addEventListener("resize", updateChapter);
 window.addEventListener("popstate", showSection);
 window.addEventListener("hashchange", showSection);
 
+function activatePanel(link, fromSwipe = false) {
+  const headerHeight = document.querySelector("header").offsetHeight;
+  const pinned = scrollY > headerHeight;
+  if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+  showSection();
+  if (pinned || (!fromSwipe && link.hash === "#atlas")) window.scrollTo(0, headerHeight);
+}
+
 for (const link of links) {
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    const pinned = scrollY > document.querySelector("header").offsetHeight;
-    if (link.hash !== location.hash) history.pushState(null, "", link.hash);
-    showSection();
-    if (pinned || link.hash === "#atlas") window.scrollTo(0, document.querySelector("header").offsetHeight);
+    activatePanel(link);
   });
 }
 
 for (const item of document.querySelectorAll("details")) {
   item.addEventListener("toggle", () => {
-    if (item.open) reveal(item.querySelector("div"));
+    if (!item.open || !canMove() || !window.Motion) return;
+    Motion.animate(item.querySelector("div"), {
+      opacity: [0.6, 1],
+      transform: ["translateY(4px)", "translateY(0)"],
+    }, { duration: .16, ease: [.23, 1, .32, 1] });
   });
 }
 
@@ -86,7 +106,8 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   if (!images.length) continue;
   for (const image of images.slice(1)) {
     image.dataset.src = image.getAttribute("src");
-    image.dataset.srcset = image.getAttribute("srcset");
+    const srcset = image.getAttribute("srcset");
+    if (srcset) image.dataset.srcset = srcset;
     image.removeAttribute("src");
     image.removeAttribute("srcset");
     image.loading = "eager";

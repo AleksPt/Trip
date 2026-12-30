@@ -83,20 +83,25 @@ nav {
   grid-template-columns: repeat(3, 1fr);
   padding: 5px;
 }
-.tabs::before {
-  content: "";
+/* Один подвижный вырез для фона и белых подписей. */
+.tab-ink {
   position: absolute;
-  inset: 5px auto 5px 5px;
-  width: calc((100% - 10px) / 3);
-  border-radius: inherit;
+  inset: 5px;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: white;
   background: linear-gradient(150deg, #235669, var(--ink));
-  box-shadow: inset 0 1px 2px #ffffff60, 0 2px 6px #112f4030;
-  transition: transform 440ms cubic-bezier(.22, 1.18, .34, 1), scale .16s;
+  clip-path: inset(0 calc(200% / 3) 0 0 round 3rem);
+  transition: clip-path 250ms cubic-bezier(.32, .72, 0, 1);
 }
-.tabs:has(a:nth-child(2)[aria-current])::before { transform: translateX(100%); }
-.tabs:has(a:last-child[aria-current])::before { transform: translateX(200%); }
-.tabs:active::before { scale: 1.05 .94; }
-nav a {
+.tabs:has(a:nth-child(2)[aria-current]) .tab-ink {
+  clip-path: inset(0 calc(100% / 3) round 3rem);
+}
+.tabs:has(a:nth-child(3)[aria-current]) .tab-ink {
+  clip-path: inset(0 0 0 calc(200% / 3) round 3rem);
+}
+nav .tab-label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,10 +113,18 @@ nav a {
   font-size: clamp(.85rem, 3.8vw, 1rem);
   font-weight: 600;
   text-decoration: none;
-  transition: color 160ms ease, transform 180ms ease;
+  transition: transform 160ms var(--ease);
 }
-nav a[aria-current] { color: white; }
-nav a:active { transform: scale(.95); opacity: 1; }
+nav a:active { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.keyboard) .tabs a:active,
+  html:not(.keyboard) .tabs:has(a:nth-child(1):active) .tab-ink span:nth-child(1),
+  html:not(.keyboard) .tabs:has(a:nth-child(2):active) .tab-ink span:nth-child(2),
+  html:not(.keyboard) .tabs:has(a:nth-child(3):active) .tab-ink span:nth-child(3) {
+    transform: scale(.97);
+    transition-duration: 100ms;
+  }
+}
 aside a[aria-current] { color: var(--accent); }
 nav svg {
   width: 1.32rem;
@@ -213,8 +226,8 @@ em {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tabs::before,
-  nav a,
+  .tab-ink,
+  nav .tab-label,
   summary:after {
     transition: none;
   }
@@ -408,7 +421,7 @@ summary::after {
   h2 { margin-top: 1.5rem; }
 }
 @media (max-width: 22rem) {
-  nav a { gap: .25rem; }
+  nav .tab-label { gap: .25rem; }
   nav svg { width: 1.1rem; }
 }
 html:has(dialog.map-picker[open]) {
@@ -445,7 +458,7 @@ html:has(dialog.map-picker[open]) {
   border-radius: 1.25rem 1.25rem 0 0;
   padding: 1.15rem 1rem calc(1rem + env(safe-area-inset-bottom));
   box-shadow: 0 -8px 28px #112f4024;
-  animation: map-picker-in 0.28s var(--ease);
+
 }
 .map-picker__head {
   display: flex;
@@ -532,17 +545,26 @@ html:has(dialog.map-picker[open]) {
   stroke: currentColor;
   stroke-width: 1.8;
 }
-@keyframes map-picker-in {
-  from {
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.keyboard) .map-picker {
     transform: translateY(100%);
+    transition: transform 200ms var(--ease), display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
   }
-  to {
-    transform: translateY(0);
+  html:not(.keyboard) .map-picker[open] {
+    transform: none;
+    transition-duration: 250ms;
+    transition-timing-function: cubic-bezier(.32, .72, 0, 1);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-picker__sheet {
-    animation: none;
+  html:not(.keyboard) .map-picker::backdrop {
+    opacity: 0;
+    transition: opacity 200ms var(--ease), display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+  html:not(.keyboard) .map-picker[open]::backdrop { opacity: 1; }
+  @starting-style {
+    html:not(.keyboard) .map-picker[open] { transform: translateY(100%); }
+    html:not(.keyboard) .map-picker[open]::backdrop { opacity: 0; }
   }
 }
 
@@ -560,22 +582,17 @@ body { background-image: url(paper.svg); }
   inset: 0;
   mask-image: none;
   transform: scale(1.055);
-  translate: 0 var(--drift, 0px);
-  scale: var(--zoom, 1);
 }
 .scene .ferry {
   clip-path: polygon(16% 53%, 39% 53%, 41% 41%, 46% 41%, 48% 26%, 51% 26%, 54% 46%, 60% 46%, 60% 39%, 63% 39%, 66% 56%, 74% 56%, 79% 59%, 79% 85%, 16% 85%);
-  translate: 0 calc(var(--drift, 0px) - var(--depth, 0px));
   animation: crossing 7s ease-in-out infinite alternate;
 }
 .scene .sky {
   clip-path: ellipse(7% 10% at 42% 17%);
-  translate: 0 calc(var(--drift, 0px) + var(--depth, 0px));
   animation: breeze 3s ease-in-out infinite alternate;
 }
 .scene .sea {
   mask-image: linear-gradient(transparent 83%, black 90%);
-  translate: 0 calc(var(--drift, 0px) - 2 * var(--depth, 0px));
   animation: tide 2.4s ease-in-out infinite alternate;
 }
 .scene::after {
@@ -598,7 +615,7 @@ body { background-image: url(paper.svg); }
   padding: 0;
   font: 600 .95rem system-ui;
 }
-.scene.paused img, .scene.paused::after { animation-play-state: paused; }
+.scene:is(.paused, .offscreen) img, .scene:is(.paused, .offscreen)::after { animation-play-state: paused; }
 @keyframes crossing {
   from { transform: translateX(-.85%) scale(1.055); }
   to { transform: translateX(.85%) scale(1.055); }
@@ -649,19 +666,17 @@ summary::after {
   transform: none;
 }
 [open] summary::after { transform: rotate(180deg); }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) {
-    details::details-content {
-      interpolate-size: allow-keywords;
-      height: 0;
-      overflow: clip;
-      transition: height .32s var(--ease), content-visibility .32s allow-discrete;
-    }
-    details[open]::details-content { height: auto; }
-  }
+html.keyboard :is(.tab-ink, .tab-label, a, summary),
+html.keyboard summary::after { transition: none; }
+html.keyboard .gallery { scroll-behavior: auto; }
+main { overflow-x: clip; }
+section.swipe-preview {
+  position: fixed;
+  inset-inline: var(--inset);
+  pointer-events: none;
 }
 @media (max-width: 540px) {
-  nav a { flex-direction: column; font-size: .75rem; gap: .1rem; }
+  nav .tab-label { flex-direction: column; font-size: .75rem; gap: .1rem; }
   nav svg { width: 1.25rem; }
   .scene { aspect-ratio: 2.7; }
   .scene img { width: 111.12%; left: -5.56%; }
@@ -671,10 +686,9 @@ summary::after {
   .spot summary { font-size: clamp(1rem, 4.5vw, 1.3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene img:first-child { animation: none; transform: none; translate: none; scale: none; }
+  .scene img:first-child { animation: none; transform: none; }
   .scene img:not(:first-child), .scene::after, .scene button { display: none; }
-  .tabs:active::before { scale: none; }
-  nav a:active { transform: none; }
+
 }
 
 /* Галерея */
