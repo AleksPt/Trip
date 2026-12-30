@@ -14,6 +14,7 @@ function reveal(element) {
 }
 
 function updateChapter() {
+  if (!chapters.length) return;
   const edge = 40;
   const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     && (scrollY > 0 || location.hash === chapters.at(-1).link.hash);
@@ -28,6 +29,7 @@ function updateChapter() {
 function showSection() {
   const target = document.getElementById(location.hash.slice(1));
   const selected = target?.closest("section") || panels[0];
+  if (target?.matches(".spot")) target.open = true;
   if (activePanel === selected) return;
   links.forEach((link, index) => {
     panels[index].hidden = panels[index] !== selected;
@@ -39,7 +41,7 @@ function showSection() {
   }));
   jump.replaceChildren(new Option("Оглавление", ""),
     ...chapters.map(({ link }) => new Option(link.textContent, link.hash)));
-  jump.closest("label").hidden = false;
+  jump.closest("label").hidden = !chapters.length;
   if (activePanel) reveal(selected.querySelector(".chapters"));
   activePanel = selected;
   updateChapter();
@@ -62,7 +64,7 @@ for (const link of links) {
     const pinned = scrollY > document.querySelector("header").offsetHeight;
     if (link.hash !== location.hash) history.pushState(null, "", link.hash);
     showSection();
-    if (pinned) window.scrollTo(0, document.querySelector("header").offsetHeight);
+    if (pinned || link.hash === "#atlas") window.scrollTo(0, document.querySelector("header").offsetHeight);
   });
 }
 
@@ -137,28 +139,6 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   } else {
     images.forEach(loadPhoto);
   }
-}
-
-for (const album of document.querySelectorAll(".album")) {
-  const gallery = album.querySelector(".gallery");
-  const photos = [...gallery.querySelectorAll("figure img")];
-  const count = gallery.children.length;
-  const output = album.querySelector("output");
-  const position = () => Math.round(gallery.scrollLeft / gallery.clientWidth);
-  function step(direction) {
-    const target = (position() + direction + count) % count;
-    loadPhoto(photos[target]);
-    gallery.scrollTo({ left: target * gallery.clientWidth });
-  }
-  album.querySelector(".controls").hidden = false;
-  album.querySelector(".prev").addEventListener("click", () => step(-1));
-  album.querySelector(".next").addEventListener("click", () => step(1));
-  gallery.addEventListener("scroll", () => {
-    if (!gallery.clientWidth) return;
-    const index = Math.min(count - 1, Math.max(0, position()));
-    const value = index + 1 + " / " + count;
-    if (output.value !== value) output.value = value;
-  });
 }
 
 const mapDialog = document.getElementById("map-picker");

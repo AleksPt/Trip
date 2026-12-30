@@ -1,5 +1,5 @@
 // Увеличивай VERSION при замене фото или изменении списка precache.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_PREFIX = "trip-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const MEDIA_CACHE = `${CACHE_PREFIX}media-${VERSION}`;
@@ -8,6 +8,9 @@ const SHELL_ASSETS = [
   "./",
   "style.css",
   "guide.js",
+  "atlas.js",
+  "districts.svg",
+  "paper.svg",
   "vendor/motion-15.0.4/motion.js",
 ];
 

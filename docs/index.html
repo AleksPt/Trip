@@ -19,11 +19,13 @@
     <link href="style.css" rel="stylesheet" />
     <script defer src="vendor/motion-15.0.4/motion.js"></script>
     <script defer src="guide.js"></script>
+    <script defer src="atlas.js"></script>
   </head>
   <body>
     <header>
       <h1>Стамбул</h1>
       <p>Что посмотреть и попробовать</p>
+      <div class="scene">
       <img
         alt="Паром на фоне мечети и Галатской башни"
         fetchpriority="high"
@@ -37,12 +39,14 @@
         "
         width="2172"
       />
+      </div>
     </header>
     <main>
       <nav aria-label="Разделы">
         <div class="tabs">
           <a href="#walks" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Прогулки</a>
           <a href="#food"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-3 1-5 5-5 11h5"/></svg>Еда</a>
+          <a href="#atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg>Карта</a>
         </div>
         <label class="jump" title="Оглавление" hidden>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -80,7 +84,7 @@
             >
           </div>
         </details>
-        <h2 id="sultanahmet" tabindex="-1">Султанахмет</h2>
+        <h2 id="sultanahmet" tabindex="-1"><span>Султанахмет<small lang="tr">Sultanahmet</small></span></h2>
         <details class="spot" id="ayasofya">
           <summary>
             <img
@@ -179,14 +183,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Нынешний храм возвели в 532–537 годах по приказу императора
@@ -303,14 +300,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               При Юстиниане здесь построили резервуар для воды. Название ему
@@ -426,14 +416,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В начале XVII века султан Ахмед I велел построить мечеть напротив
@@ -552,14 +535,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               После завоевания Константинополя Мехмед II выбрал для дворца мыс
@@ -580,7 +556,7 @@
             >
           </div>
         </details>
-                <h2 id="galata" tabindex="-1">Золотой Рог и Галата</h2>
+                <h2 id="galata" tabindex="-1"><span>Золотой Рог и Галата<small lang="tr">Haliç ve Galata</small></span></h2>
         <details class="spot" id="suleymaniye">
           <summary>
             <img
@@ -679,14 +655,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В XVI веке Синан построил мечеть для султана Сулеймана
@@ -801,14 +770,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Базар появился в XVII веке как часть комплекса Новой мечети. Доход
@@ -925,14 +887,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Первый мост на этом месте открыли в 1845 году. Он связал торговые
@@ -1046,14 +1001,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В 1348 году генуэзцы возвели башню как часть укреплений своей
@@ -1070,7 +1018,7 @@
             </p>
           </div>
         </details>
-                <h2 id="kadikoy" tabindex="-1">На пароме в Кадыкёй</h2>
+                <h2 id="kadikoy" tabindex="-1"><span>На пароме в Кадыкёй<small lang="tr">Karaköy – Kadıköy</small></span></h2>
         <details class="spot" id="karakoy">
           <summary>
             <img
@@ -1168,14 +1116,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Каракёй вырос у подножия генуэзской Галаты как портовый квартал.
@@ -1294,14 +1235,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Торговый квартал возле пристани называют Tarihi Kadıköy Çarşısı.
@@ -1414,14 +1348,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В начале XX века архитектор Ведат Тек спроектировал для Моды
@@ -1437,7 +1364,7 @@
             </p>
           </div>
         </details>
-                <h2 id="balat-walk" tabindex="-1">Фенер и Балат</h2>
+                <h2 id="balat-walk" tabindex="-1"><span>Фенер и Балат<small lang="tr">Fener ve Balat</small></span></h2>
         <details class="spot" id="fener">
           <summary>
             <img
@@ -1535,14 +1462,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               После падения Константинополя Фенер стал одним из центров
@@ -1655,14 +1575,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В Балате веками жили еврейские семьи, в том числе сефарды,
@@ -1680,7 +1593,7 @@
             </p>
           </div>
         </details>
-                <h2 id="galataport" tabindex="-1">У Галатапорта</h2>
+                <h2 id="galataport" tabindex="-1"><span>У Галатапорта<small lang="tr">Galataport</small></span></h2>
         <details class="spot" id="modern">
           <summary>
             <img
@@ -1778,14 +1691,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Музей открылся в 2004 году в бывшем портовом складе. В 2023 году
@@ -1816,7 +1722,7 @@
           <a href="#dishes">Что ещё попробовать</a>
         </aside>
         <div class="chapters">
-        <h2 id="cafes" tabindex="-1">Где поесть</h2>
+        <h2 id="cafes" tabindex="-1"><span>Где поесть<small lang="tr">Nerede yenir?</small></span></h2>
         <details class="spot" id="boris">
           <summary>
             <img
@@ -1913,14 +1819,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               В 1936 году молочник Борис открыл в Кумкапы небольшую лавку. Сюда
@@ -2034,14 +1933,7 @@
                   </figcaption>
                 </figure>
               </div>
-              <div class="controls" hidden="">
-                <button aria-label="Предыдущее фото" class="prev" type="button">
-                  ‹</button
-                ><output>1 / 3</output
-                ><button aria-label="Следующее фото" class="next" type="button">
-                  ›
-                </button>
-              </div>
+              <div class="controls" hidden></div>
             </div>
             <p>
               Кондитерская Seç открылась в Газиантепе в 1993 году. По словам
@@ -2061,7 +1953,7 @@
             >
           </div>
         </details>
-                <h2 id="dishes" tabindex="-1">Что ещё попробовать</h2>
+                <h2 id="dishes" tabindex="-1"><span>Что ещё попробовать<small lang="tr">Ne yemeli?</small></span></h2>
         <details>
           <summary>Менемен</summary>
           <div>
@@ -2112,7 +2004,39 @@
         </details>
         </div>
       </section>
+      <section id="atlas" aria-label="Карта" hidden>
+        <div class="chapters">
+          <h2>Карта Стамбула</h2>
+          <p>Выбери остановку, чтобы посмотреть место или открыть его в картах.</p>
+          <div class="routes" aria-label="Маршруты"></div>
+          <div class="chart">
+            <svg viewBox="0 0 360 340" aria-hidden="true">
+              <path class="land" d="M0 0H283Q265 24 263 49L242 70 240 88 196 111 169 105 145 100 89 78 39 38 0 28ZM0 54L29 62 70 94 118 114 155 140 193 141Q241 152 228 198L221 229 192 245 156 250 121 248 68 262 0 286ZM360 55L332 79 302 133 313 171 286 199 296 218 272 241 264 274 283 308 328 310 360 336Z"/>
+              <path class="streets" d="M0 184L104 148 196 176 211 231M17 244L45 173 121 124M54 249L116 199 224 189M0 108L89 152 108 249M0 220L120 170 169 145M64 0L148 93 214 48 242 0M120 0L170 61 253 67M284 269L346 239 360 193M318 305L301 241 360 182"/>
+              <g class="labels"><text x="109" y="23">БЕЙОГЛУ</text><text x="18" y="201">ФАТИХ</text><text x="42" y="301">Мраморное море</text><text x="267" y="168" transform="rotate(-67 267 168)">Босфор</text><text x="91" y="93" transform="rotate(24 91 93)">Золотой Рог</text></g>
+              <g class="tracks"></g>
+            </svg>
+          </div>
+          <div class="selection" aria-live="polite"></div>
+          <p class="note">Схема без масштаба. Линии показывают порядок остановок, пунктиром отмечен паром.</p>
+          <ol class="stops"></ol>
+        </div>
+      </section>
     </main>
+    <dialog id="viewer" aria-label="Просмотр фотографий">
+      <div class="viewer-bar">
+        <span></span>
+        <button type="button" aria-label="Уменьшить">−</button>
+        <button type="button" aria-label="Увеличить">+</button>
+        <button type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="canvas"><img alt=""></div>
+      <div class="viewer-footer">
+        <button type="button" aria-label="Предыдущее фото">‹</button>
+        <p aria-live="polite"></p>
+        <button type="button" aria-label="Следующее фото">›</button>
+      </div>
+    </dialog>
 
     <dialog aria-labelledby="map-picker-title" class="map-picker" id="map-picker">
       <div class="map-picker__sheet">
