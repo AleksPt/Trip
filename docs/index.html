@@ -12,9 +12,9 @@
     <link
       as="font"
       crossorigin=""
-      href="literata.ttf"
+      href="literata.woff2"
       rel="preload"
-      type="font/ttf"
+      type="font/woff2"
     />
     <link href="style.css" rel="stylesheet" />
     <script defer src="vendor/motion-15.0.4/motion.js"></script>
@@ -26,8 +26,15 @@
       <p>Что посмотреть и попробовать</p>
       <img
         alt="Паром на фоне мечети и Галатской башни"
+        fetchpriority="high"
         height="724"
+        sizes="(min-width: 1152px) 1152px, 100vw"
         src="istanbul.webp"
+        srcset="
+          istanbul-1200.webp 1200w,
+          istanbul-1600.webp 1600w,
+          istanbul.webp      2172w
+        "
         width="2172"
       />
     </header>
@@ -109,7 +116,9 @@
                     alt="Айя-София со стороны площади"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/ayasofya-1.webp"
+                    srcset="photos/ayasofya-1-480.webp 480w, photos/ayasofya-1-720.webp 720w, photos/ayasofya-1.webp 960w"
                   />
                   <figcaption>
                     Айя-София со стороны площади<small
@@ -129,7 +138,9 @@
                     alt="Свет из окон под куполом"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/ayasofya-2.webp"
+                    srcset="photos/ayasofya-2-480.webp 480w, photos/ayasofya-2-720.webp 720w, photos/ayasofya-2.webp 960w"
                   />
                   <figcaption>
                     Свет из окон под куполом<small
@@ -149,7 +160,9 @@
                     alt="Мозаика «Деисус»"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/ayasofya-3.webp"
+                    srcset="photos/ayasofya-3-480.webp 480w, photos/ayasofya-3-720.webp 720w, photos/ayasofya-3.webp 960w"
                   />
                   <figcaption>
                     Мозаика «Деисус»<small
@@ -228,7 +241,9 @@
                     alt="Колонны и их отражения"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/cistern-1.webp"
+                    srcset="photos/cistern-1-480.webp 480w, photos/cistern-1-720.webp 720w, photos/cistern-1.webp 960w"
                   />
                   <figcaption>
                     Колонны и их отражения<small
@@ -248,7 +263,9 @@
                     alt="Голова Медузы под колонной"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/cistern-2.webp"
+                    srcset="photos/cistern-2-480.webp 480w, photos/cistern-2-720.webp 720w, photos/cistern-2.webp 960w"
                   />
                   <figcaption>
                     Голова Медузы под колонной<small
@@ -268,7 +285,9 @@
                     alt="Подсветка каменных сводов"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/cistern-3.webp"
+                    srcset="photos/cistern-3-480.webp 480w, photos/cistern-3-720.webp 720w, photos/cistern-3.webp 960w"
                   />
                   <figcaption>
                     Подсветка каменных сводов<small
@@ -345,7 +364,9 @@
                     alt="Вид с площади Султанахмет"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/blue-mosque-1.webp"
+                    srcset="photos/blue-mosque-1-480.webp 480w, photos/blue-mosque-1-720.webp 720w, photos/blue-mosque-1.webp 960w"
                   />
                   <figcaption>
                     Вид с площади Султанахмет<small
@@ -365,7 +386,9 @@
                     alt="Купол и полукупола"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/blue-mosque-2.webp"
+                    srcset="photos/blue-mosque-2-480.webp 480w, photos/blue-mosque-2-720.webp 720w, photos/blue-mosque-2.webp 960w"
                   />
                   <figcaption>
                     Купол и полукупола<small
@@ -385,7 +408,9 @@
                     alt="Узор изникских изразцов"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/blue-mosque-3.webp"
+                    srcset="photos/blue-mosque-3-480.webp 480w, photos/blue-mosque-3-720.webp 720w, photos/blue-mosque-3.webp 960w"
                   />
                   <figcaption>
                     Узор изникских изразцов<small
@@ -465,7 +490,9 @@
                     alt="Парадный зал гарема"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/topkapi-1.webp"
+                    srcset="photos/topkapi-1-480.webp 480w, photos/topkapi-1-720.webp 720w, photos/topkapi-1.webp 960w"
                   />
                   <figcaption>
                     Парадный зал гарема<small
@@ -485,7 +512,9 @@
                     alt="Багдадский павильон"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/topkapi-2.webp"
+                    srcset="photos/topkapi-2-480.webp 480w, photos/topkapi-2-720.webp 720w, photos/topkapi-2.webp 960w"
                   />
                   <figcaption>
                     Багдадский павильон<small
@@ -505,7 +534,9 @@
                     alt="Дворцовый холм со стороны воды"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/topkapi-3.webp"
+                    srcset="photos/topkapi-3-480.webp 480w, photos/topkapi-3-720.webp 720w, photos/topkapi-3.webp 960w"
                   />
                   <figcaption>
                     Дворцовый холм со стороны воды<small
@@ -585,7 +616,9 @@
                     alt="Сулеймание с высоты"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/suleymaniye-1.webp"
+                    srcset="photos/suleymaniye-1-480.webp 480w, photos/suleymaniye-1-720.webp 720w, photos/suleymaniye-1.webp 960w"
                   />
                   <figcaption>
                     Сулеймание с высоты<small
@@ -606,7 +639,9 @@
                     alt="Аркады внутреннего двора"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/suleymaniye-2.webp"
+                    srcset="photos/suleymaniye-2-480.webp 480w, photos/suleymaniye-2-720.webp 720w, photos/suleymaniye-2.webp 960w"
                   />
                   <figcaption>
                     Аркады внутреннего двора<small
@@ -626,7 +661,9 @@
                     alt="Молитвенный зал"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/suleymaniye-3.webp"
+                    srcset="photos/suleymaniye-3-480.webp 480w, photos/suleymaniye-3-720.webp 720w, photos/suleymaniye-3.webp 960w"
                   />
                   <figcaption>
                     Молитвенный зал<small
@@ -702,7 +739,9 @@
                     alt="Связки сушёных овощей"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bazaar-1.webp"
+                    srcset="photos/bazaar-1-480.webp 480w, photos/bazaar-1-720.webp 720w, photos/bazaar-1.webp 960w"
                   />
                   <figcaption>
                     Связки сушёных овощей<small
@@ -722,7 +761,9 @@
                     alt="Своды торговой галереи"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bazaar-2.webp"
+                    srcset="photos/bazaar-2-480.webp 480w, photos/bazaar-2-720.webp 720w, photos/bazaar-2.webp 960w"
                   />
                   <figcaption>
                     Своды торговой галереи<small
@@ -742,7 +783,9 @@
                     alt="Прилавок со специями"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bazaar-3.webp"
+                    srcset="photos/bazaar-3-480.webp 480w, photos/bazaar-3-720.webp 720w, photos/bazaar-3.webp 960w"
                   />
                   <figcaption>
                     Прилавок со специями<small
@@ -819,7 +862,9 @@
                     alt="Рыбаки на верхнем ярусе"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bridge-1.webp"
+                    srcset="photos/bridge-1-480.webp 480w, photos/bridge-1-720.webp 720w, photos/bridge-1.webp 960w"
                   />
                   <figcaption>
                     Рыбаки на верхнем ярусе<small
@@ -839,7 +884,9 @@
                     alt="Мост со стороны Галаты"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bridge-2.webp"
+                    srcset="photos/bridge-2-480.webp 480w, photos/bridge-2-720.webp 720w, photos/bridge-2.webp 960w"
                   />
                   <figcaption>
                     Мост со стороны Галаты<small
@@ -859,7 +906,9 @@
                     alt="Мост в конце XIX века"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/bridge-3.webp"
+                    srcset="photos/bridge-3-480.webp 480w, photos/bridge-3-720.webp 720w, photos/bridge-3.webp 960w"
                   />
                   <figcaption>
                     Мост в конце XIX века<small
@@ -935,7 +984,9 @@
                     alt="Башня с соседней улицы"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/tower-1.webp"
+                    srcset="photos/tower-1-480.webp 480w, photos/tower-1-720.webp 720w, photos/tower-1.webp 960w"
                   />
                   <figcaption>
                     Башня с соседней улицы<small
@@ -955,7 +1006,9 @@
                     alt="Галата на старой фотографии"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/tower-2.webp"
+                    srcset="photos/tower-2-480.webp 480w, photos/tower-2-720.webp 720w, photos/tower-2.webp 960w"
                   />
                   <figcaption>
                     Галата на старой фотографии<small
@@ -975,7 +1028,9 @@
                     alt="Башня среди кварталов у Золотого Рога"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/tower-3.webp"
+                    srcset="photos/tower-3-480.webp 480w, photos/tower-3-720.webp 720w, photos/tower-3.webp 960w"
                   />
                   <figcaption>
                     Башня среди кварталов у Золотого Рога<small
@@ -1051,7 +1106,9 @@
                     alt="Причал со стороны воды"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/karakoy-1.webp"
+                    srcset="photos/karakoy-1-480.webp 480w, photos/karakoy-1-720.webp 720w, photos/karakoy-1.webp 960w"
                   />
                   <figcaption>
                     Причал со стороны воды<small
@@ -1071,7 +1128,9 @@
                     alt="Крыша и вход на пристань"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/karakoy-2.webp"
+                    srcset="photos/karakoy-2-480.webp 480w, photos/karakoy-2-720.webp 720w, photos/karakoy-2.webp 960w"
                   />
                   <figcaption>
                     Крыша и вход на пристань<small
@@ -1091,7 +1150,9 @@
                     alt="Паром у причала"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/karakoy-3.webp"
+                    srcset="photos/karakoy-3-480.webp 480w, photos/karakoy-3-720.webp 720w, photos/karakoy-3.webp 960w"
                   />
                   <figcaption>
                     Паром у причала<small
@@ -1171,7 +1232,9 @@
                     alt="Рыба на льду"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/market-1.webp"
+                    srcset="photos/market-1-480.webp 480w, photos/market-1-720.webp 720w, photos/market-1.webp 960w"
                   />
                   <figcaption>
                     Рыба на льду<small
@@ -1191,7 +1254,9 @@
                     alt="Сырная лавка"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/market-2.webp"
+                    srcset="photos/market-2-480.webp 480w, photos/market-2-720.webp 720w, photos/market-2.webp 960w"
                   />
                   <figcaption>
                     Сырная лавка<small
@@ -1211,7 +1276,9 @@
                     alt="Сушёные перцы на рынке"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/market-3.webp"
+                    srcset="photos/market-3-480.webp 480w, photos/market-3-720.webp 720w, photos/market-3.webp 960w"
                   />
                   <figcaption>
                     Сушёные перцы на рынке<small
@@ -1285,7 +1352,9 @@
                     alt="Вечер у причала Моды"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/moda-1.webp"
+                    srcset="photos/moda-1-480.webp 480w, photos/moda-1-720.webp 720w, photos/moda-1.webp 960w"
                   />
                   <figcaption>
                     Вечер у причала Моды<small
@@ -1305,7 +1374,9 @@
                     alt="Здание старой пристани"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/moda-2.webp"
+                    srcset="photos/moda-2-480.webp 480w, photos/moda-2-720.webp 720w, photos/moda-2.webp 960w"
                   />
                   <figcaption>
                     Здание старой пристани<small
@@ -1325,7 +1396,9 @@
                     alt="Вид с камней у моря"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/moda-3.webp"
+                    srcset="photos/moda-3-480.webp 480w, photos/moda-3-720.webp 720w, photos/moda-3.webp 960w"
                   />
                   <figcaption>
                     Вид с камней у моря<small
@@ -1400,7 +1473,9 @@
                     alt="Греческая школа над крышами"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/fener-1.webp"
+                    srcset="photos/fener-1-480.webp 480w, photos/fener-1-720.webp 720w, photos/fener-1.webp 960w"
                   />
                   <figcaption>
                     Греческая школа над крышами<small
@@ -1420,7 +1495,9 @@
                     alt="Улица Фенера"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/fener-2.webp"
+                    srcset="photos/fener-2-480.webp 480w, photos/fener-2-720.webp 720w, photos/fener-2.webp 960w"
                   />
                   <figcaption>
                     Улица Фенера<small
@@ -1440,7 +1517,9 @@
                     alt="Церковь Святого Георгия"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/fener-3.webp"
+                    srcset="photos/fener-3-480.webp 480w, photos/fener-3-720.webp 720w, photos/fener-3.webp 960w"
                   />
                   <figcaption>
                     Церковь Святого Георгия<small
@@ -1514,7 +1593,9 @@
                     alt="Фасады домов в Балате"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/balat-1.webp"
+                    srcset="photos/balat-1-480.webp 480w, photos/balat-1-720.webp 720w, photos/balat-1.webp 960w"
                   />
                   <figcaption>
                     Фасады домов в Балате<small
@@ -1534,7 +1615,9 @@
                     alt="Перекрёсток старых улиц"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/balat-2.webp"
+                    srcset="photos/balat-2-480.webp 480w, photos/balat-2-720.webp 720w, photos/balat-2.webp 960w"
                   />
                   <figcaption>
                     Перекрёсток старых улиц<small
@@ -1554,7 +1637,9 @@
                     alt="Лестница на склоне"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/balat-3.webp"
+                    srcset="photos/balat-3-480.webp 480w, photos/balat-3-720.webp 720w, photos/balat-3.webp 960w"
                   />
                   <figcaption>
                     Лестница на склоне<small
@@ -1631,7 +1716,9 @@
                     alt="Фасад музея"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/modern-1.webp"
+                    srcset="photos/modern-1-480.webp 480w, photos/modern-1-720.webp 720w, photos/modern-1.webp 960w"
                   />
                   <figcaption>
                     Фасад музея<small
@@ -1651,7 +1738,9 @@
                     alt="Набережная у музея"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/modern-2.webp"
+                    srcset="photos/modern-2-480.webp 480w, photos/modern-2-720.webp 720w, photos/modern-2.webp 960w"
                   />
                   <figcaption>
                     Набережная у музея<small
@@ -1671,7 +1760,9 @@
                     alt="Вход в Istanbul Modern"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/modern-3.webp"
+                    srcset="photos/modern-3-480.webp 480w, photos/modern-3-720.webp 720w, photos/modern-3.webp 960w"
                   />
                   <figcaption>
                     Вход в Istanbul Modern<small
@@ -1760,7 +1851,9 @@
                     alt="Турецкий каймак"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/boris-1.webp"
+                    srcset="photos/boris-1-480.webp 480w, photos/boris-1-720.webp 720w, photos/boris-1.webp 960w"
                   />
                   <figcaption>
                     Турецкий каймак<small
@@ -1780,7 +1873,9 @@
                     alt="Пример турецкого завтрака"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/boris-2.webp"
+                    srcset="photos/boris-2-480.webp 480w, photos/boris-2-720.webp 720w, photos/boris-2.webp 960w"
                   />
                   <figcaption>
                     Пример турецкого завтрака<small
@@ -1800,7 +1895,9 @@
                     alt="Улица в Кумкапы"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/boris-3.webp"
+                    srcset="photos/boris-3-480.webp 480w, photos/boris-3-720.webp 720w, photos/boris-3.webp 960w"
                   />
                   <figcaption>
                     Улица в Кумкапы<small
@@ -1875,7 +1972,9 @@
                     alt="Пахлава из Турции"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/sec-1.webp"
+                    srcset="photos/sec-1-480.webp 480w, photos/sec-1-720.webp 720w, photos/sec-1.webp 960w"
                   />
                   <figcaption>
                     Пахлава из Турции<small
@@ -1895,7 +1994,9 @@
                     alt="Фисташковая пахлава из Газиантепа"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/sec-2.webp"
+                    srcset="photos/sec-2-480.webp 480w, photos/sec-2-720.webp 720w, photos/sec-2.webp 960w"
                   />
                   <figcaption>
                     Фисташковая пахлава из Газиантепа<small
@@ -1915,7 +2016,9 @@
                     alt="Витрина с пахлавой в Газиантепе"
                     decoding="async"
                     loading="lazy"
+                    sizes="(min-width: 1400px) 707px, (min-width: 1152px) 713px, (min-width: 860px) 62vw, 92vw"
                     src="photos/sec-3.webp"
+                    srcset="photos/sec-3-480.webp 480w, photos/sec-3-720.webp 720w, photos/sec-3.webp 960w"
                   />
                   <figcaption>
                     Витрина с пахлавой в Газиантепе<small

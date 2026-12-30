@@ -72,13 +72,82 @@ for (const item of document.querySelectorAll("details")) {
   });
 }
 
+const idle = window.requestIdleCallback
+  ? (callback) => requestIdleCallback(callback, { timeout: 1000 })
+  : (callback) => setTimeout(callback, 200);
+
+function loadPhoto(image) {
+  const { src, srcset } = image.dataset;
+  if (!src && !srcset) return;
+  delete image.dataset.src;
+  delete image.dataset.srcset;
+  image.loading = "eager";
+  if (srcset) image.srcset = srcset;
+  if (src) image.src = src;
+}
+
+for (const gallery of document.querySelectorAll(".gallery")) {
+  const images = [...gallery.querySelectorAll("figure img")];
+  if (!images.length) continue;
+  for (const image of images.slice(1)) {
+    image.dataset.src = image.getAttribute("src");
+    image.dataset.srcset = image.getAttribute("srcset");
+    image.removeAttribute("src");
+    image.removeAttribute("srcset");
+    image.loading = "eager";
+  }
+  const details = gallery.closest("details");
+  let nextLoading = false;
+  function preloadNext() {
+    if (nextLoading || !images[1]) return;
+    if (details && !details.open) return;
+    nextLoading = true;
+    idle(() => {
+      if (!details || details.open) loadPhoto(images[1]);
+    });
+  }
+  function waitForFirst() {
+    if (images[0].complete && images[0].naturalWidth) preloadNext();
+    else images[0].addEventListener("load", preloadNext, { once: true });
+  }
+  if (!details) {
+    waitForFirst();
+  } else {
+    details.addEventListener("toggle", () => {
+      if (!details.open) return;
+      images[0].setAttribute("fetchpriority", "high");
+      waitForFirst();
+    });
+    if (details.open) {
+      images[0].setAttribute("fetchpriority", "high");
+      waitForFirst();
+    }
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        loadPhoto(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }, { root: gallery, threshold: 0.1 });
+    for (const image of images) {
+      if (image.dataset.src) observer.observe(image);
+    }
+  } else {
+    images.forEach(loadPhoto);
+  }
+}
+
 for (const album of document.querySelectorAll(".album")) {
   const gallery = album.querySelector(".gallery");
+  const photos = [...gallery.querySelectorAll("figure img")];
   const count = gallery.children.length;
   const output = album.querySelector("output");
   const position = () => Math.round(gallery.scrollLeft / gallery.clientWidth);
   function step(direction) {
     const target = (position() + direction + count) % count;
+    loadPhoto(photos[target]);
     gallery.scrollTo({ left: target * gallery.clientWidth });
   }
   album.querySelector(".controls").hidden = false;
