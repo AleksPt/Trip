@@ -1,5 +1,5 @@
 // Увеличивай VERSION при замене фото или изменении списка precache.
-const VERSION = "v3";
+const VERSION = "v4";
 const CACHE_PREFIX = "trip-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const MEDIA_CACHE = `${CACHE_PREFIX}media-${VERSION}`;
@@ -18,6 +18,10 @@ const MEDIA_ASSETS = [
   "istanbul-1200.webp",
   "istanbul-1600.webp",
   "istanbul.webp",
+  "photos/menemen.webp",
+  "photos/kahvalti.webp",
+  "photos/mercimek.webp",
+  "photos/tantuni.webp",
   "photos/ayasofya-small.webp",
   "photos/balat-small.webp",
   "photos/bazaar-small.webp",

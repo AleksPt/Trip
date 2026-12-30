@@ -133,7 +133,9 @@ function displayPhoto(index) {
   go(currentIndex);
   full.src = image.src;
   full.alt = image.alt;
-  viewer.querySelector(".viewer-bar span").textContent = currentIndex + 1 + " / " + photos.length;
+  const single = photos.length === 1;
+  previous.hidden = next.hidden = single;
+  viewer.querySelector(".viewer-bar span").textContent = single ? "" : currentIndex + 1 + " / " + photos.length;
   viewer.querySelector("p").textContent = image.alt;
   scalePhoto(1);
 }
@@ -143,9 +145,9 @@ full.ondblclick = () => scalePhoto(zoom === 1 ? 2 : 1);
 closeViewer.onclick = () => viewer.close();
 previous.onclick = () => displayPhoto(currentIndex - 1);
 next.onclick = () => displayPhoto(currentIndex + 1);
-onSwipe(canvas, step => { if (zoom === 1) displayPhoto(currentIndex + step); });
+onSwipe(canvas, step => { if (zoom === 1 && currentAlbum.photos.length > 1) displayPhoto(currentIndex + step); });
 viewer.addEventListener("keydown", event => {
-  if (zoom !== 1) return;
+  if (zoom !== 1 || currentAlbum.photos.length === 1) return;
   if (event.key === "ArrowRight") next.click();
   if (event.key === "ArrowLeft") previous.click();
 });
@@ -176,6 +178,7 @@ for (const album of document.querySelectorAll(".album")) {
     expand.append(image);
     return dot;
   });
+  if (!controls) continue;
   controls.replaceChildren(...dots);
   controls.hidden = false;
   gallery.addEventListener("scroll", () => {
