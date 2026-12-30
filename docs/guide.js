@@ -160,3 +160,66 @@ for (const album of document.querySelectorAll(".album")) {
     if (output.value !== value) output.value = value;
   });
 }
+
+const mapDialog = document.getElementById("map-picker");
+const mapMedia = matchMedia("(max-width: 859px), (pointer: coarse)");
+const mapApps = [
+  {
+    id: "google",
+    label: "Google Карты",
+    href: (place, source) => source.getAttribute("href"),
+  },
+  {
+    id: "yandex",
+    label: "Яндекс Карты",
+    href: (place) => "https://yandex.ru/maps/?text=" + encodeURIComponent(place),
+  },
+  {
+    id: "2gis",
+    label: "2ГИС",
+    href: (place) => "https://2gis.ru/search/" + encodeURIComponent(place),
+  },
+];
+const mapPin =
+  '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+
+function openMapPicker(source) {
+  if (!mapDialog || typeof mapDialog.showModal !== "function") return false;
+  const place = source.dataset.place;
+  mapDialog.querySelector(".map-picker__place").textContent = place;
+  const apps = mapDialog.querySelector(".map-picker__apps");
+  apps.replaceChildren(
+    ...mapApps.map((app) => {
+      const link = document.createElement("a");
+      link.className = "map-picker__app";
+      link.href = app.href(place, source);
+      const icon = document.createElement("span");
+      icon.className = "map-picker__icon map-picker__icon--" + app.id;
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = mapPin;
+      const label = document.createElement("span");
+      label.textContent = app.label;
+      link.append(icon, label);
+      return link;
+    }),
+  );
+  mapDialog.showModal();
+  return true;
+}
+
+for (const link of document.querySelectorAll(".tools a[data-place]")) {
+  link.addEventListener("click", (event) => {
+    if (!mapMedia.matches) return;
+    if (openMapPicker(link)) event.preventDefault();
+  });
+}
+
+if (mapDialog && typeof mapDialog.close === "function") {
+  mapDialog
+    .querySelector(".map-picker__close")
+    ?.addEventListener("click", () => mapDialog.close());
+  mapDialog.addEventListener("click", (event) => {
+    if (event.target === mapDialog) mapDialog.close();
+    else if (event.target.closest(".map-picker__app")) mapDialog.close();
+  });
+}
