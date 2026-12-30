@@ -136,6 +136,13 @@ for (const gallery of document.querySelectorAll(".gallery")) {
 
 const mapDialog = document.getElementById("map-picker");
 const mapMedia = matchMedia("(max-width: 859px), (pointer: coarse)");
+const isAndroid = /Android/i.test(navigator.userAgent);
+const isIOS =
+  /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const twoGisCoords = (source) => source.dataset.lon + "," + source.dataset.lat;
+const twoGisWebUrl = (source) => "https://2gis.ru/geo/" + twoGisCoords(source);
+const twoGisAppUrl = (source) => "dgis://2gis.ru/geo/" + twoGisCoords(source);
 const mapApps = [
   {
     id: "google",
@@ -150,8 +157,19 @@ const mapApps = [
   {
     id: "2gis",
     label: "2ГИС",
-    href: (place, source) =>
-      "https://2gis.ru/geo/" + source.dataset.lon + "," + source.dataset.lat,
+    href: (place, source) => {
+      if (isAndroid) {
+        return (
+          "intent://2gis.ru/geo/" +
+          twoGisCoords(source) +
+          "#Intent;scheme=dgis;package=ru.dublgis.dgismobile;S.browser_fallback_url=" +
+          encodeURIComponent(twoGisWebUrl(source)) +
+          ";end"
+        );
+      }
+      return isIOS ? twoGisAppUrl(source) : twoGisWebUrl(source);
+    },
+    webUrl: (place, source) => twoGisWebUrl(source),
   },
 ];
 const mapPin =
@@ -167,6 +185,7 @@ function openMapPicker(source) {
       const link = document.createElement("a");
       link.className = "map-picker__app";
       link.href = app.href(place, source);
+      if (app.webUrl) link.dataset.webUrl = app.webUrl(place, source);
       const icon = document.createElement("span");
       icon.className = "map-picker__icon map-picker__icon--" + app.id;
       icon.setAttribute("aria-hidden", "true");
@@ -188,13 +207,29 @@ for (const link of document.querySelectorAll(".tools a[data-place]")) {
   });
 }
 
+let twoGisFallback;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(twoGisFallback);
+});
+
 if (mapDialog && typeof mapDialog.close === "function") {
   mapDialog
     .querySelector(".map-picker__close")
     ?.addEventListener("click", () => mapDialog.close());
   mapDialog.addEventListener("click", (event) => {
-    if (event.target === mapDialog) mapDialog.close();
-    else if (event.target.closest(".map-picker__app")) mapDialog.close();
+    if (event.target === mapDialog) {
+      mapDialog.close();
+      return;
+    }
+    const appLink = event.target.closest(".map-picker__app");
+    if (!appLink) return;
+    if (isIOS && appLink.dataset.webUrl) {
+      clearTimeout(twoGisFallback);
+      twoGisFallback = setTimeout(() => {
+        if (!document.hidden) location.href = appLink.dataset.webUrl;
+      }, 1500);
+    }
+    mapDialog.close();
   });
 }
 
