@@ -64,7 +64,7 @@ window.addEventListener("hashchange", showSection);
 function activatePanel(link) {
   const headerHeight = document.querySelector("header").offsetHeight;
   const pinned = scrollY > headerHeight;
-  if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+  if (link.hash !== location.hash) history.replaceState(history.state, "", link.hash);
   showSection();
   if (pinned || link.hash === "#atlas") window.scrollTo(0, headerHeight);
 }

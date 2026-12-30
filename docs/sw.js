@@ -1,14 +1,14 @@
-// Увеличивай VERSION при замене фото или изменении списка precache.
-const VERSION = "v7";
+// При обновлении CSS и JS меняй также ?v= в index.html и SHELL_ASSETS.
+const VERSION = "v8";
 const CACHE_PREFIX = "trip-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const MEDIA_CACHE = `${CACHE_PREFIX}media-${VERSION}`;
 
 const SHELL_ASSETS = [
   "./",
-  "style.css",
-  "guide.js",
-  "atlas.js",
+  "style.css?v=8",
+  "guide.js?v=8",
+  "atlas.js?v=8",
   "paper.svg",
   "vendor/motion-15.0.4/motion.js",
 ];
@@ -43,7 +43,7 @@ const MEDIA_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     Promise.all([
-      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)),
+      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map(url => new Request(url, { cache: "reload" })))),
       caches.open(MEDIA_CACHE).then((cache) => cache.addAll(MEDIA_ASSETS)),
     ]).then(() => self.skipWaiting()),
   );
@@ -95,7 +95,7 @@ async function cacheFirst(request, cacheName) {
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (response.ok && response.type === "basic") {
       await cache.put(request, response.clone());
     }
