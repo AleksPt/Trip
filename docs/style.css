@@ -419,7 +419,6 @@ html:has(dialog.map-picker[open]) {
 .map-picker {
   --google: #1a73e8;
   --yandex: #fc3f1d;
-  --2gis: #00a046;
   inset: auto 0 0 0;
   width: min(100%, 28rem);
   max-width: 100%;
@@ -525,9 +524,6 @@ html:has(dialog.map-picker[open]) {
 }
 .map-picker__icon--yandex {
   background: var(--yandex);
-}
-.map-picker__icon--2gis {
-  background: var(--2gis);
 }
 .map-picker__icon svg {
   width: 1.2rem;
