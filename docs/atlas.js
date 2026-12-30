@@ -93,16 +93,15 @@ atlas.querySelector(".routes").append(...filters);
 filterRoute(-1);
 
 // Отличаем горизонтальный жест от прокрутки, отслеживаем скорость в конце жеста.
-function onSwipe(area, action, drag, enabled = () => true) {
+function onPhotoSwipe(area, action, enabled) {
   let start, sample, previousSample, horizontal;
   function cancel() {
-    if (horizontal) drag?.(0, true);
     horizontal = false;
     start = null;
   }
   area.addEventListener("touchstart", event => {
     cancel();
-    if (!enabled() || event.touches.length !== 1 || event.target.closest(".gallery, .routes, .chart, nav")) return;
+    if (!enabled() || event.touches.length !== 1) return;
     const { clientX: x, clientY: y } = event.touches[0];
     start = sample = previousSample = { x, time: event.timeStamp };
   }, { passive: true });
@@ -121,7 +120,6 @@ function onSwipe(area, action, drag, enabled = () => true) {
       previousSample = sample;
       sample = { x, time: event.timeStamp };
     }
-    drag?.(dx);
   }, { passive: false });
   area.addEventListener("touchcancel", cancel);
   area.addEventListener("touchend", event => {
@@ -137,103 +135,6 @@ function onSwipe(area, action, drag, enabled = () => true) {
     cancel();
   });
 }
-
-let preview;
-let dragged;
-let distance = 0;
-let carry = 0;
-const slide = x => `translate3d(${x}px,0,0)`;
-const settle = { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" };
-// Соседние разделы завершают движение синхронно.
-const switchTab = { duration: 250, easing: "cubic-bezier(.32,.72,0,1)" };
-
-function pinPreview(panel, top) {
-  panel.inert = true;
-  panel.classList.add("swipe-preview");
-  panel.style.top = top + "px";
-  panel.hidden = false;
-  preview = panel;
-}
-
-let exitMotion;
-function dismissPreview(to, timing) {
-  const panel = preview;
-  exitMotion = panel.animate(
-    [{ transform: panel.style.transform }, { transform: slide(to) }], timing);
-  exitMotion.onfinish = () => {
-    if (preview === panel) clearPreview();
-  };
-}
-
-function clearPreview() {
-  if (!preview) return;
-  if (exitMotion) {
-    exitMotion.onfinish = null;
-    exitMotion.cancel();
-    exitMotion = null;
-  }
-  preview.hidden = preview !== activePanel;
-  preview.classList.remove("swipe-preview");
-  preview.inert = false;
-  preview.style.removeProperty("top");
-  preview.style.removeProperty("transform");
-  preview = null;
-}
-
-function movePanel(dx, reset = false) {
-  if (reset) {
-    if (!dragged) return;
-    dragged.style.removeProperty("transform");
-    if (distance && canMove() && activePanel === dragged) {
-      dragged.animate([{ transform: slide(distance) }, { transform: slide(0) }], settle);
-      if (preview) dismissPreview(-Math.sign(distance) * innerWidth, settle);
-    } else {
-      clearPreview();
-    }
-    dragged = null;
-    distance = 0;
-    return;
-  }
-  if (!canMove()) return;
-  if (!dragged) {
-    clearPreview();
-    dragged = activePanel;
-    // Повторный жест подхватывает незавершившийся переход.
-    const animations = dragged.getAnimations();
-    carry = animations.length ? new DOMMatrix(getComputedStyle(dragged).transform).m41 : 0;
-    animations.forEach(animation => animation.cancel());
-  }
-  dx += carry;
-  const step = dx < 0 ? 1 : -1;
-  const neighbor = panels[panels.indexOf(dragged) + step];
-  if (neighbor !== preview) {
-    clearPreview();
-    if (neighbor) pinPreview(neighbor, Math.max(0, dragged.getBoundingClientRect().top));
-  }
-  distance = preview ? dx : Math.sign(dx) * Math.sqrt(Math.abs(dx)) * 2;
-  dragged.style.transform = slide(distance);
-  if (preview) preview.style.transform = slide(dx + step * innerWidth);
-}
-
-onSwipe(document.querySelector("main"), step => {
-  const link = links[panels.indexOf(activePanel) + step];
-  if (!link || (dragged && Math.sign(distance) === step)) return;
-  const from = distance + step * innerWidth;
-  const outgoing = dragged;
-  const top = outgoing?.getBoundingClientRect().top;
-  clearPreview();
-  activatePanel(link, true);
-  if (!outgoing || !canMove()) return;
-  dragged = null;
-  distance = 0;
-  pinPreview(outgoing, top);
-  dismissPreview(-step * innerWidth, switchTab);
-  activePanel.animate([{ transform: slide(from) }, { transform: slide(0) }], switchTab);
-}, movePanel);
-
-// Не оставляем временную панель поверх страницы при переходе другим способом.
-nav.addEventListener("click", clearPreview, true);
-window.addEventListener("popstate", clearPreview);
 
 const viewer = document.querySelector("#viewer");
 const canvas = viewer.querySelector(".canvas");
@@ -270,7 +171,7 @@ full.ondblclick = () => scalePhoto(zoom === 1 ? 2 : 1);
 closeViewer.onclick = () => viewer.close();
 previous.onclick = () => displayPhoto(currentIndex - 1);
 next.onclick = () => displayPhoto(currentIndex + 1);
-onSwipe(canvas, step => displayPhoto(currentIndex + step), null,
+onPhotoSwipe(canvas, step => displayPhoto(currentIndex + step),
   () => zoom === 1 && currentAlbum.photos.length > 1);
 viewer.addEventListener("keydown", event => {
   if (zoom !== 1 || currentAlbum.photos.length === 1) return;

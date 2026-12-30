@@ -61,12 +61,12 @@ window.addEventListener("resize", updateChapter);
 window.addEventListener("popstate", showSection);
 window.addEventListener("hashchange", showSection);
 
-function activatePanel(link, fromSwipe = false) {
+function activatePanel(link) {
   const headerHeight = document.querySelector("header").offsetHeight;
   const pinned = scrollY > headerHeight;
   if (link.hash !== location.hash) history.pushState(null, "", link.hash);
   showSection();
-  if (pinned || (!fromSwipe && link.hash === "#atlas")) window.scrollTo(0, headerHeight);
+  if (pinned || link.hash === "#atlas") window.scrollTo(0, headerHeight);
 }
 
 for (const link of links) {

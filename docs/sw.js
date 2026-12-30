@@ -1,5 +1,5 @@
 // Увеличивай VERSION при замене фото или изменении списка precache.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE_PREFIX = "trip-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const MEDIA_CACHE = `${CACHE_PREFIX}media-${VERSION}`;
