@@ -157,7 +157,8 @@ const mapApps = [
   {
     id: "2gis",
     label: "2ГИС",
-    href: (place) => "https://2gis.ru/search/" + encodeURIComponent(place),
+    href: (place, source) =>
+      "https://2gis.ru/geo/" + source.dataset.lon + "," + source.dataset.lat,
   },
 ];
 const mapPin =
